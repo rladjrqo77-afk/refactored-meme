@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>꽃별체험학교</title>
+<link rel="stylesheet" href="https://use.typekit.net/kob7syy.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage" class="touch"></div>
+<nav class="site-nav" aria-label="주요 메뉴">
+  <a href="/about/">About</a>
+  <a href="/programs/">Programs</a>
+  <span>News</span>
+</nav>
+<div id="finger"></div>
+<div id="drop">로고 이미지를 놓으면 새 쿠키 커터가 추가돼요</div>
+<div id="err"></div>
+
+<div class="shapes" id="shapes">
+  <button data-shape="kk" class="active" title="ㄲ"><svg viewBox="80 84 766 632"><path fill="currentColor" d="M92 96H444V704H218V312H92ZM482 96H834V704H607V312H482Z"/></svg></button>
+  <button data-shape="b" title="ㅂ"><svg viewBox="887 84 632 632"><path fill="currentColor" fill-rule="evenodd" d="M899 96L1275 282V96H1507V704H899ZM1203 392.5a97.5 97.5 0 1 0 0.01 0Z"/></svg></button>
+  <button data-shape="heart" title="하트"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 14.2C4.1 11.6 1.6 9.2 1.6 6.1 1.6 4 3.2 2.4 5.1 2.4c1.2 0 2.3.6 2.9 1.6.6-1 1.7-1.6 2.9-1.6 1.9 0 3.5 1.6 3.5 3.7 0 3.1-2.5 5.5-6.4 8.1Z"/></svg></button>
+  <button data-shape="flower" title="꽃"><svg viewBox="0 0 16 16"><g fill="currentColor"><circle cx="8" cy="8.2" r="3.4"/><circle cx="8" cy="4.9" r="2.9"/><circle cx="11.15" cy="7.18" r="2.9"/><circle cx="9.95" cy="10.87" r="2.9"/><circle cx="6.05" cy="10.87" r="2.9"/><circle cx="4.85" cy="7.18" r="2.9"/></g></svg></button>
+</div>
+<div class="dock">
+  <div id="hint"></div>
+  <div class="bar">
+    <div class="seg" id="segPre">
+      <span class="pill"></span>
+      <button data-mode="touch" class="active" title="반죽 만지기 (1)">TOUCH</button>
+      <button data-mode="stamp" title="모양 찍기 (2)">STAMP</button>
+    </div>
+    <button id="bake" class="act bake" title="조각 굽기 (B)"><i class="fill"></i><span>BAKE</span><span class="onfill" aria-hidden="true">BAKE</span></button>
+    <div class="seg collapsed" id="segPost">
+      <span class="pill"></span>
+      <button id="draw" data-mode="draw" type="button" title="초코펜 (3)">DRAW</button>
+      <button id="sprinkle" data-mode="sprinkle" type="button" title="토핑 뿌리기 (4)">SPRINKLE</button>
+      <button id="finish" type="button" title="완성">FINISH</button>
+    </div>
+    <button id="reset" class="reset" type="button" title="처음으로 (R)" aria-label="처음으로">
+      <svg viewBox="2.5 2.2 10.8 10.8" aria-hidden="true"><path class="halo" d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/><path class="ink" d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg>
+    </button>
+  </div>
+  <div id="colors" hidden></div>
+  <div id="tops" hidden></div>
+  <img id="cookieCursor" alt="">
+</div>
+
+<script type="module" src="js/dough.js"></script>
+</body>
+</html>

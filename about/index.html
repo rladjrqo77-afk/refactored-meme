@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>About · 꽃별체험학교</title>
+<style>
+html,body{margin:0;background:#2FBC6D}
+.sheet{position:relative;width:1920px}
+.page{width:1920px;height:auto;display:block}
+.nav a,.nav span{position:absolute;top:16px;height:48px;z-index:2}
+.nav a[href="/about/"]{left:1287px;width:136px}
+.nav a[href="/programs/"]{left:1494px;width:213px}
+.nav span{left:1777px;width:124px}
+#cookieCursor{position:fixed;left:0;top:0;width:120px;pointer-events:none;z-index:60;opacity:0;transform-origin:50% 50%;
+  filter:drop-shadow(0 10px 12px rgba(70,45,20,.28)) drop-shadow(0 2px 3px rgba(70,45,20,.2))}
+body.cookie-cursor,body.cookie-cursor *{cursor:none !important}
+</style>
+</head>
+<body>
+<div class="sheet">
+<img class="page" src="page.jpg" alt="">
+<nav class="nav" aria-label="주요 메뉴">
+  <a href="/about/"></a>
+  <a href="/programs/"></a>
+  <span></span>
+</nav>
+</div>
+<img id="cookieCursor" alt="">
+<script>
+const url = localStorage.getItem('kkotbyeol-cookie-cursor');
+const el = document.getElementById('cookieCursor');
+if (url) {
+  const cc = { x: innerWidth/2, y: innerHeight/2, mx: innerWidth/2, my: innerHeight/2, rot: 0, t: 0, vx: 0 };
+  el.src = url;
+  document.body.classList.add('cookie-cursor');
+  addEventListener('pointermove', e => { cc.mx = e.clientX; cc.my = e.clientY; });
+  let last = performance.now();
+  (function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    cc.t += dt;
+    const k = 1 - Math.exp(-dt * 16), px = cc.x;
+    cc.x += (cc.mx - cc.x) * k; cc.y += (cc.my - cc.y) * k;
+    cc.vx = cc.vx * 0.8 + ((cc.x - px) / Math.max(dt, 1e-3)) * 0.2;
+    const target = Math.max(-28, Math.min(28, cc.vx * 0.03));
+    cc.rot += (target - cc.rot) * (1 - Math.exp(-dt * 10));
+    const bob = Math.sin(cc.t * 2.2) * 2;
+    el.style.opacity = 1;
+    el.style.transform = `translate(${cc.x}px, ${cc.y + bob}px) translate(-50%, -50%) rotate(${cc.rot}deg)`;
+    requestAnimationFrame(frame);
+  })(last);
+}
+</script>
+</body>
+</html>
