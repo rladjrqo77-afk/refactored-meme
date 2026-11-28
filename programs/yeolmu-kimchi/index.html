@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>열무김치 담그기 · 꽃별체험학교</title>
+<link rel="stylesheet" href="https://use.typekit.net/kob7syy.css">
 <style>
 html,body{margin:0;background:#F2FFE5}
 .sheet{position:relative;width:1920px}
@@ -11,7 +12,13 @@ html,body{margin:0;background:#F2FFE5}
 .nav a,.nav span{position:absolute;top:16px;height:48px;z-index:3}
 .nav a[href="/about/"]{left:1287px;width:136px}
 .nav a[href="/programs/"]{left:1494px;width:213px}
-.nav span{left:1777px;width:124px}
+.nav span,.nav a[href="/news/"]{left:1777px;width:124px}
+#program{width:1920px;padding:20px 20px 80px;color:#3a2a1e}
+#program[hidden]{display:none}
+#program .ko{font-family:"Noto Sans CJK KR",sans-serif;font-weight:900;font-size:40px;line-height:58px}
+#program .en{font-family:"Megazoid",sans-serif;font-weight:400;font-size:40px;line-height:48px;color:#2FBC6C}
+#program img{display:block;width:1880px;height:auto;margin-top:20px}
+#program .desc{margin-top:20px;font-size:20px;line-height:32px;white-space:pre-wrap}
 #cookieCursor{position:fixed;left:0;top:0;width:120px;pointer-events:none;z-index:60;opacity:0;transform-origin:50% 50%;
   filter:drop-shadow(0 10px 12px rgba(70,45,20,.28)) drop-shadow(0 2px 3px rgba(70,45,20,.2))}
 body.cookie-cursor,body.cookie-cursor *{cursor:none !important}
@@ -24,10 +31,31 @@ body.cookie-cursor,body.cookie-cursor *{cursor:none !important}
 <nav class="nav" aria-label="주요 메뉴">
   <a href="/about/"></a>
   <a href="/programs/"></a>
-  <span></span>
+  <a href="/news/"></a>
 </nav>
 </div>
+<article id="program" hidden>
+  <h1 class="ko"></h1>
+  <p class="en"></p>
+  <img alt="">
+  <p class="desc"></p>
+</article>
 <img id="cookieCursor" alt="">
+<script type="module">
+import { programBySlug } from '/js/content.js';
+const slug = new URLSearchParams(location.search).get('slug') || location.pathname.split('/').filter(Boolean).pop();
+const item = await programBySlug(slug);
+const root = document.getElementById('program');
+if (item && (item.name || item.englishName || item.description || item.photo)) {
+  root.querySelector('.ko').textContent = item.name || '';
+  root.querySelector('.en').textContent = item.englishName || '';
+  root.querySelector('.desc').textContent = item.description || '';
+  const img = root.querySelector('img');
+  if (item.photo) { img.src = item.photo; img.alt = item.name || ''; } else img.remove();
+  if (item.name) document.title = item.name + ' · 꽃별체험학교';
+  root.hidden = false;
+}
+</script>
 <script>
 const url = localStorage.getItem('kkotbyeol-cookie-cursor');
 const el = document.getElementById('cookieCursor');

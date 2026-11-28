@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>News · 꽃별체험학교</title>
+<link rel="stylesheet" href="https://use.typekit.net/kob7syy.css">
+<style>
+html,body{margin:0;background:#fff;color:#3a2a1e;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.site-nav{position:fixed;inset:0;z-index:12;pointer-events:none}
+.site-nav a{position:fixed;top:16px;height:48px;font-family:'Megazoid';font-weight:400;font-size:40px;line-height:48px;color:#2FBC6C;text-decoration:none;pointer-events:auto;white-space:nowrap}
+.site-nav a[href="/about/"]{left:1287px;width:136px}
+.site-nav a[href="/programs/"]{left:1494px;width:213px}
+.site-nav a[href="/news/"]{left:1777px;width:124px}
+.site-nav a:hover{opacity:.8}
+main{width:1920px;padding:120px 20px 80px}
+article{margin:0 0 48px}
+article h1{margin:0;font-family:'Megazoid';font-weight:400;font-size:40px;line-height:48px}
+article time{display:block;margin-top:8px;color:#2FBC6C}
+article p{margin:16px 0 0;font-size:20px;line-height:32px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="주요 메뉴">
+  <a href="/about/">About</a>
+  <a href="/programs/">Programs</a>
+  <a href="/news/">News</a>
+</nav>
+<main id="news"></main>
+<script type="module">
+import { newsList } from '/js/content.js';
+const list = await newsList();
+const root = document.getElementById('news');
+for (const item of list || []) {
+  const article = document.createElement('article');
+  const title = document.createElement('h1');
+  title.textContent = item.title || '';
+  article.appendChild(title);
+  if (item.date) {
+    const time = document.createElement('time');
+    time.dateTime = item.date;
+    time.textContent = new Date(item.date + 'T00:00:00').toLocaleDateString('ko-KR');
+    article.appendChild(time);
+  }
+  if (item.body) {
+    const body = document.createElement('p');
+    body.textContent = item.body;
+    article.appendChild(body);
+  }
+  root.appendChild(article);
+}
+</script>
+</body>
+</html>

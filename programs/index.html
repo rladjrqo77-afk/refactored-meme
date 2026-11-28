@@ -26,7 +26,7 @@ html,body{margin:0;background:#fff}
 .nav a,.nav span{position:absolute;top:16px;height:48px;z-index:3}
 .nav a[href="/about/"]{left:1287px;width:136px}
 .nav a[href="/programs/"]{left:1494px;width:213px}
-.nav span{left:1777px;width:124px}
+.nav span,.nav a[href="/news/"]{left:1777px;width:124px}
 #cookieCursor{position:fixed;left:0;top:0;width:120px;pointer-events:none;z-index:60;opacity:0;transform-origin:50% 50%;
   filter:drop-shadow(0 10px 12px rgba(70,45,20,.28)) drop-shadow(0 2px 3px rgba(70,45,20,.2))}
 body.cookie-cursor,body.cookie-cursor *{cursor:none !important}
@@ -39,7 +39,7 @@ body.cookie-cursor,body.cookie-cursor *{cursor:none !important}
 <nav class="nav" aria-label="주요 메뉴">
   <a href="/about/"></a>
   <a href="/programs/"></a>
-  <span></span>
+  <a href="/news/"></a>
 </nav>
 <a class="photo" href="/programs/yeolmu-kimchi/" style="left:20px;top:300px;width:932px;height:952px;clip-path:polygon(0px 0px,572px 280px,576px 4px,932px 0px,932px 948px,0px 952px)"><span class="label" style="left:474px;top:514px"><span class="ko">피자 만들기</span><span class="en">Pizza</span></span></a>
 <a class="photo" href="/programs/yeolmu-kimchi/" style="left:972px;top:304px;width:928px;height:672px;clip-path:polygon(0px 0px,564px 240px,576px 4px,928px 4px,928px 668px,0px 668px)"><span class="label" style="left:474px;top:368px"><span class="ko">피자 만들기</span><span class="en">Pizza</span></span></a>
@@ -50,6 +50,19 @@ body.cookie-cursor,body.cookie-cursor *{cursor:none !important}
 <a class="photo" href="/programs/yeolmu-kimchi/" style="left:20px;top:2312px;width:932px;height:624px;clip-path:polygon(0px 0px,568px 240px,580px 0px,928px 0px,932px 620px,0px 624px)"><span class="label" style="left:476px;top:343px"><span class="ko">피자 만들기</span><span class="en">Pizza</span></span></a>
 </div>
 <img id="cookieCursor" alt="">
+<script type="module">
+import { programs } from '/js/content.js';
+const list = await programs();
+if (list && list.length) {
+  document.querySelectorAll('.photo').forEach((a, i) => {
+    const item = list[i];
+    if (!item) return;
+    if (item.name) a.querySelector('.ko').textContent = item.name;
+    if (item.englishName) a.querySelector('.en').textContent = item.englishName;
+    if (item.slug) a.href = '/programs/yeolmu-kimchi/?slug=' + encodeURIComponent(item.slug);
+  });
+}
+</script>
 <script>
 const url = localStorage.getItem('kkotbyeol-cookie-cursor');
 const el = document.getElementById('cookieCursor');

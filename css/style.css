@@ -25,7 +25,7 @@ body.cookie-cursor,body.cookie-cursor *{cursor:none !important}
   text-decoration:none;pointer-events:auto;white-space:nowrap}
 .site-nav a[href="/about/"]{left:1287px;width:136px}
 .site-nav a[href="/programs/"]{left:1494px;width:213px}
-.site-nav span{left:1777px;width:124px}
+.site-nav span,.site-nav a[href="/news/"]{left:1777px;width:124px}
 .site-nav a:hover{opacity:.8}
 
 #finger{position:fixed;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;

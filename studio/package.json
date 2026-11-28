@@ -1,0 +1,13 @@
+{
+  "name": "kkotbyeol-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "deploy": "sanity schema deploy"
+  },
+  "dependencies": {
+    "@sanity/vision": "^3.68.0",
+    "sanity": "^3.68.0"
+  }
+}
