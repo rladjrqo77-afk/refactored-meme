@@ -7,7 +7,7 @@ export default {
     { name: 'englishName', title: '영어 이름', type: 'string' },
     {
       name: 'slug',
-      title: '주소',
+      title: '페이지 주소',
       type: 'slug',
       options: { source: 'englishName', maxLength: 96 },
       validation: Rule => Rule.required()
