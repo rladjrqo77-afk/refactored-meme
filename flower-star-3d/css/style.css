@@ -1,0 +1,26 @@
+/* 3D 화면을 브라우저 창 전체에 붙입니다. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#view {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  /* 스크립트가 실패하면 이 어두운 색이 보입니다. 정상이면 캔버스 색으로 덮입니다. */
+  background: #2a2824;
+}
+
+#view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

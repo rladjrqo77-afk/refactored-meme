@@ -1,0 +1,14 @@
+{
+  "name": "flower-star-3d",
+  "private": true,
+  "description": "꽃별체험학교 웹사이트와 분리된 3D 인터랙션 실험실",
+  "scripts": {
+    "start": "serve . -l 3100"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}
